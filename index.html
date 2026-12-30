@@ -49,6 +49,8 @@ nav button[aria-current=page]{background:#fff;color:#08505f;font-weight:600}
 
 .bead{transition:transform .22s cubic-bezier(.3,1.3,.6,1)}
 .prog{margin-top:12px;font-size:14px;color:var(--soft)}
+.prev{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;width:100%;background:var(--sea2);padding:6px 14px;margin-bottom:10px;color:#fff;text-align:start}.prev b{font-weight:600;text-decoration:underline}
+.hit{animation:hit .45s}@keyframes hit{from{background:#7fe3f5}}
 .dots{display:flex;gap:4px;direction:ltr;margin-bottom:6px}
 .dots i{flex:1;height:10px;border-radius:3px;background:#ffffff2e}
 .dots .y{background:#a8f0ff}.dots .x{background:var(--coral)}
@@ -97,7 +99,7 @@ svg.ch{width:100%;height:170px;display:block;direction:ltr}
 @media(max-width:859px){.board{gap:8px}.board>div:first-child{display:contents}#prog{order:3;margin-top:8px}#time{margin:0}#aba{height:clamp(120px,21svh,240px)}}
 @media(max-width:520px){#train{padding-block:8px 24px}#meta{flex-wrap:nowrap;margin-bottom:0;font-size:15px;line-height:1.4}#meta button{flex:none;font-size:14px}header .in{padding-block:4px}#ans{height:50px;font-size:30px}.keys{gap:6px;margin-top:6px}.keys button{height:clamp(46px,7.4svh,60px)}#q{font-size:clamp(28px,8vw,40px)}
 nav{width:100%}nav button{flex:1;padding:0 4px}h1{font-size:21px}}
-@media(prefers-reduced-motion:reduce){.bead{transition:none}}
+@media(prefers-reduced-motion:reduce){.bead{transition:none}.hit{animation:none}}
 </style>
 </head>
 <body>
@@ -262,7 +264,7 @@ const diag=(g,r)=>{const d=g-r,a=Math.abs(d);
  if([...String(g)].sort().join()===[...String(r)].sort().join())return'الأرقام صحيحة لكن ترتيبها معكوس. قل الناتج في ذهنك قبل كتابته.';
  if(a%10===0)return'الآحاد صحيحة، والخطأ في العشرات أو المئات. ثبّت المجموع الجزئي بعد كل خطوة.';
  return'اتبع الخطوات بهدوء وراقب المعداد بعد كل واحدة.'};
-const submit=late=>{if(G.ph!=='ask'||(!late&&!G.ty))return;const q=G.q,r=answer(q),v=late?null:+G.ty,ok=v===r,ms=Date.now()-G.t0,l=L[IX[q.id]];
+const submit=(late,auto)=>{if(G.ph!=='ask'||(!late&&!G.ty))return;const q=G.q,r=answer(q),v=late?null:+G.ty,ok=v===r,ms=Date.now()-G.t0,l=L[IX[q.id]];
  const D=S.days[day()]??=[0,0];D[0]++;D[1]+=ok;S.total++;
  if(G.test){const T=G.test;T.res.push([ok?1:0,ms]);if(!ok)miss(q);T.i++;save();return T.i<T.qs.length?ask(T.qs[T.i]):endTest()}
  S.since++;const a=lv(l);a.n++;
@@ -270,7 +272,9 @@ const submit=late=>{if(G.ph!=='ask'||(!late&&!G.ty))return;const q=G.q,r=answer(
  else{a.w.push([ok?1:0,ms]);a.w=a.w.slice(-WIN);
   if(ok){if(++a.k>=3&&a.d<4){a.d++;a.k=0}}else{a.k=0;a.d=Math.max(0,a.d-1);miss(q)}}
  G.up=false;if(!a.done&&mastered(l)){a.done=true;G.up=true}
- save();G.fb={ok,late:!!late,v,ms};G.ph='fb';G.si=0;G.sl=solve(q);train();walk()};
+ save();G.fb={ok,late:!!late,v,ms};
+ if(auto&&ok&&!G.up&&S.since%60){G.pv={q,ms,v};next();$('#ans')?.classList.add('hit');return}
+ G.pv=null;G.ph='fb';G.si=0;G.sl=solve(q);train();walk()};
 const miss=q=>{if(!S.err.some(e=>show(e.q)===show(q)))S.err.push({id:q.id,q:cq(q),due:S.total+3,c:0})};
 const walk=()=>{clearPlay();const st=G.sl[G.si].s;st.forEach((x,i)=>play.push(setTimeout(()=>mark(i),350+i*900)))};
 const mark=i=>{const x=G.sl[G.si].s[i];bead(x.r);document.querySelectorAll('#panel .steps button').forEach((b,j)=>b.classList.toggle('on',j===i))};
@@ -283,7 +287,7 @@ const train=()=>{const q=G.q,T=G.test,l=L[q?IX[q.id]:S.cur],a=lv(l);
  Q.textContent=!q?'':G.ph==='flash'?(G.fi%1?'':q.n[G.fi]):G.ph==='ask'&&q.fl?'؟':show(q);
  $('#time').style.visibility=G.lim&&G.ph==='ask'?'visible':'hidden';
  const z=stat(a.w);
- $('#prog').innerHTML=T||!a.seen?'':`<div class="dots" role="img" aria-label="آخر عشرين إجابة">${Array.from({length:WIN},(_,i)=>`<i class="${a.w[i]?(a.w[i][0]?'y':'x'):''}"></i>`).join('')}</div>${a.done?'أتقنت هذا المستوى. ':''}الدقة ${N(Math.round(z.acc*100)+'%')} والمطلوب ${N(need(l)*100+'%')} في آخر ${WIN} إجابة · السرعة ${z.ms?N(sec(z.ms))+' ث':'لم تُقس بعد'} والمستهدف ${N(l.sp)} ث${fast(l)?'':' (لا تؤثر على الانتقال)'} · الصعوبة ${N(a.d+1+'/5')}`;
+ $('#prog').innerHTML=T||!a.seen?'':`${G.pv&&(G.ph==='ask'||G.ph==='flash')?`<button class="prev" data-a="prev"><span>صحيح ${N(`${show(G.pv.q).replace('?',G.pv.v)}${G.pv.q.m==='comp'?'':' = '+G.pv.v}`)} · ${N(sec(G.pv.ms))} ث</span><b>اعرض الشرح</b></button>`:''}<div class="dots" role="img" aria-label="آخر عشرين إجابة">${Array.from({length:WIN},(_,i)=>`<i class="${a.w[i]?(a.w[i][0]?'y':'x'):''}"></i>`).join('')}</div>${a.done?'أتقنت هذا المستوى. ':''}الدقة ${N(Math.round(z.acc*100)+'%')} والمطلوب ${N(need(l)*100+'%')} في آخر ${WIN} إجابة · السرعة ${z.ms?N(sec(z.ms))+' ث':'لم تُقس بعد'} والمستهدف ${N(l.sp)} ث${fast(l)?'':' (لا تؤثر على الانتقال)'} · الصعوبة ${N(a.d+1+'/5')}`;
  const P=$('#panel');
  if(G.ph==='ask'||G.ph==='flash'){bead(+G.ty);
   P.innerHTML=`<div id="ans">${G.ty}</div><div class="keys">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-k="${k}">${k}</button>`).join('')}<button class="del" data-k="del">مسح</button><button data-k="0">0</button><button class="go" data-k="ok">تحقق</button></div>`}
@@ -348,9 +352,12 @@ const go=(v,quiet)=>{clearPlay();if(v!=='train'&&G.q&&!G.test&&G.ph!=='fb')G.q=n
  if(v!=='train')return page();if(quiet)return;if(G.q||G.ph==='res')train();else next()};
 
 /* ───── الأحداث ───── */
-const key=k=>{if(G.ph!=='ask')return;if(k==='ok')return submit();G.ty=k==='del'?G.ty.slice(0,-1):(G.ty==='0'?'':G.ty).length<5?(G.ty==='0'?'':G.ty)+k:G.ty;$('#ans').textContent=G.ty;bead(+G.ty)};
+const key=k=>{if(G.ph!=='ask')return;if(k==='ok')return submit();G.ty=k==='del'?G.ty.slice(0,-1):(G.ty==='0'?'':G.ty).length<5?(G.ty==='0'?'':G.ty)+k:G.ty;$('#ans').textContent=G.ty;bead(+G.ty);
+ // التدريب: الإجابة الصحيحة تنتقل فوراً. الاختبار: يُسلَّم عند اكتمال عدد الخانات، صحيحاً كان أو خطأ، حتى لا يكشف الخطأ
+ if(k!=='del'&&(G.test?G.ty.length>=String(answer(G.q)).length:+G.ty===answer(G.q)))submit(false,true)};
 const act={step(i){clearPlay();mark(+i)},tab(i){G.si=+i;train();walk()},
  next(){if(G.up){G.up=false;const i=IX[G.q.id];if(i<L.length-1){S.cur=i+1;save()}}G.ph='';next()},
+ prev(){const v=G.pv;clearPlay();G.pv=null;G.q=v.q;G.lim=0;G.fb={ok:true,late:false,v:v.v,ms:v.ms};G.ph='fb';G.si=0;G.sl=solve(v.q);train();walk()},
  start(){lv(L[S.cur]).seen=true;save();next()},lesson(){if(G.q)S.cur=IX[G.q.id]<=open()&&!G.q.rev?IX[G.q.id]:S.cur;clearPlay();G.q=null;G.lim=0;G.ph='lesson';train()},
  skip(){startTest('skip')},cycle(){startTest('cycle')},final(){startTest('final')},quit(){G.test=null;G.q=null;next()},
  lvl(i){S.cur=+i;save();G.q=null;G.test=null;G.ph='';go('train')},pk(i){PK.a=+i;page()},pk2(){newPick();page()},ex(k){newEx(k);page()},

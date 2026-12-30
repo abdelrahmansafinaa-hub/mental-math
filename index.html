@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أكاديمية الحساب الذهني</title>
+<meta name="description" content="لعبة تدريب على الجمع الذهني من الأساسيات حتى الاحتراف.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#08505f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="الحساب الذهني">
+<style>
+@font-face{font-family:'Lalezar';src:url(fonts/lalezar-arabic-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Lalezar';src:url(fonts/lalezar-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2012-206F,U+2190-2193,U+2212}
+@font-face{font-family:'Readex Pro';src:url(fonts/readex-pro-arabic-wght-normal.woff2) format('woff2');font-weight:160 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Readex Pro';src:url(fonts/readex-pro-latin-wght-normal.woff2) format('woff2');font-weight:160 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2012-206F,U+2190-2193,U+2212}
+:root{color-scheme:light dark;--sea:light-dark(#0b6478,#0a3643);--sea2:light-dark(#08505f,#072630);--on:#fff;--soft:#c9ecf2;
+--bg:light-dark(#fff,#071c23);--ink:light-dark(#0c2b33,#e9f6f8);--dim:light-dark(#48646c,#a3c0c7);--line:light-dark(#cfe0e3,#23464f);--tint:light-dark(#e6f4f6,#0e2c35);
+--coral:#ff6a47;--deep:light-dark(#b8371a,#ff9a80);--ok:light-dark(#0b6478,#7fdcec)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.65 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+h1,h2{font-family:Lalezar,"Readex Pro",Tahoma,sans-serif;font-weight:400;line-height:1.15}
+h1{font-size:28px}h2{font-size:clamp(32px,5vw,44px)}h3{font-size:18px;font-weight:600;line-height:1.4}
+[hidden]{display:none!important}
+.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+.in{width:min(1140px,100%);margin-inline:auto;padding-inline:16px}
+button{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button:disabled{cursor:default}
+header{background:var(--sea2);color:var(--on)}
+header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 20px;padding-block:8px}
+nav{display:flex;gap:4px}
+nav button{padding:0 14px}
+nav button[aria-current=page]{background:#fff;color:#08505f;font-weight:600}
+/* التدريب */
+#train{background:var(--sea);color:var(--on);min-height:calc(100svh - 62px);padding-block:16px 32px}
+#meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-bottom:10px}
+#meta b{font-weight:600}
+#meta button{padding:0 14px;border:1.5px solid #ffffff80}
+.board{display:grid;gap:16px}
+@media(min-width:860px){.board{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:start}}
+#q{font-weight:600;text-align:center;font-size:clamp(30px,8.4vw,56px);line-height:1.2;min-height:1.35em;direction:ltr;font-variant-numeric:tabular-nums}
+#q.long{font-size:clamp(22px,6vw,42px)}
+#time{height:8px;border-radius:8px;background:#ffffff30;margin:6px 0 10px;overflow:hidden;visibility:hidden}
+#time i{display:block;height:100%;background:var(--coral)}
+#aba{display:block;width:min(100%,520px);margin-inline:auto}
+
+.bead{transition:transform .22s cubic-bezier(.3,1.3,.6,1)}
+.prog{margin-top:12px;font-size:14px;color:var(--soft)}
+.dots{display:flex;gap:4px;direction:ltr;margin-bottom:6px}
+.dots i{flex:1;height:10px;border-radius:3px;background:#ffffff2e}
+.dots .y{background:#a8f0ff}.dots .x{background:var(--coral)}
+#ans{background:#fff;color:#0c2b33;border-radius:14px;height:60px;display:grid;place-items:center;font-size:34px;font-weight:600;direction:ltr;font-variant-numeric:tabular-nums}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;direction:ltr}
+.keys button{background:var(--sea2);font-size:24px;font-weight:500;height:clamp(50px,8vh,64px);box-shadow:0 3px 0 #0004}
+.keys button:active{transform:translateY(2px);box-shadow:none}
+.keys .go,.main{background:var(--coral);color:#2b0a02;font-weight:700}
+.keys .go{font-size:18px}.keys .del{font-size:16px}
+.main{padding:0 24px;min-height:52px}
+.card{background:var(--bg);color:var(--ink);border-radius:18px;padding:18px}
+.card>*+*{margin-top:12px}
+.verd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.verd h3{font-size:22px;color:var(--ok)}.verd.bad h3{color:var(--deep)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button,.ghost{padding:0 14px;border:1.5px solid var(--line);font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:600}
+.steps{list-style:none;display:grid;gap:6px}
+.steps button{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center;background:var(--tint);padding:6px 14px;font-size:clamp(16px,4.3vw,19px);direction:ltr;text-align:left}
+.steps button.on{outline:2px solid var(--coral)}
+.steps b{font-weight:700}
+.dim{color:var(--dim);font-size:15px}
+/* الصفحات */
+.page{padding-block:32px 64px}.page>*+*{margin-top:28px}
+.lead{color:var(--dim);max-width:62ch;margin-top:8px}
+.stage{display:grid;gap:12px 32px;border-top:2px solid var(--line);padding-top:20px}
+@media(min-width:760px){.stage{grid-template-columns:230px minmax(0,1fr)}}
+.stage ul{list-style:none;display:grid;gap:8px}
+.lvl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:start;padding:10px 16px;background:var(--tint);align-items:center}
+.lvl b{font-weight:600}.lvl small{font-size:14px;color:var(--dim)}
+.lvl.cur{background:var(--sea);color:#fff}.lvl.cur small{color:var(--soft)}
+.lvl:disabled{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--dim)}
+.two{display:grid;gap:28px}@media(min-width:760px){.two{grid-template-columns:1fr 1fr;gap:28px 44px}}
+.two>*>*+*{margin-top:10px}
+.goal{background:var(--sea);color:#fff;border-radius:20px;padding:24px}
+.goal .two{margin-top:18px}
+.big{font-size:44px;font-weight:700;line-height:1.1}
+.bar{height:12px;border-radius:12px;background:#ffffff30;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .ghost,.row .main{min-height:48px}
+.days{display:flex;align-items:flex-end;gap:4px;height:120px;direction:ltr;border-bottom:2px solid var(--line)}
+.days i{flex:1;background:var(--ok);border-radius:4px 4px 0 0}
+svg.ch{width:100%;height:170px;display:block;direction:ltr}
+.ch text{font:13px "Readex Pro",Tahoma,sans-serif;fill:var(--dim)}
+.errs{display:flex;flex-wrap:wrap;gap:8px;list-style:none}.errs li{background:var(--tint);border-radius:10px;padding:6px 12px}
+@media(max-width:859px){.board{gap:8px}.board>div:first-child{display:contents}#prog{order:3;margin-top:8px}#time{margin:0}#aba{height:clamp(120px,21svh,240px)}}
+@media(max-width:520px){#train{padding-block:8px 24px}#meta{flex-wrap:nowrap;margin-bottom:0;font-size:15px;line-height:1.4}#meta button{flex:none;font-size:14px}header .in{padding-block:4px}#ans{height:50px;font-size:30px}.keys{gap:6px;margin-top:6px}.keys button{height:clamp(46px,7.4svh,60px)}#q{font-size:clamp(28px,8vw,40px)}
+nav{width:100%}nav button{flex:1;padding:0 4px}h1{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.bead{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>أكاديمية الحساب الذهني</h1>
+<nav id="nav"><button data-v="train">تدريب</button><button data-v="path">المسار</button><button data-v="school">الطرق</button><button data-v="stats">التقدم</button></nav></div></header>
+<main id="train"><div class="in">
+<div id="meta"></div>
+<div class="board"><div>
+<div id="q"></div><div id="time"><i></i></div>
+<svg id="aba" viewBox="0 0 520 290" role="img" aria-label="معداد"></svg>
+<div class="prog" id="prog"></div>
+</div><div id="panel" aria-live="polite"></div></div>
+</div></main>
+<main id="page" class="in page" hidden></main>
+<script>
+{
+/* ───── أدوات ───── */
+const $=s=>document.querySelector(s), R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), sum=a=>a.reduce((x,y)=>x+y,0);
+const N=x=>`<span class="n">${x}</span>`, sec=ms=>(ms/1000).toFixed(1), shuf=a=>{for(let i=a.length;i-->1;){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const day=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,0)}-${String(d.getDate()).padStart(2,0)}`;
+const nz=y=>[...String(y)].filter(c=>c!=='0').length;
+const carries=(a,b)=>{let c=0,k=0;while(a||b){k=(a%10+b%10+k)>9?1:0;c+=k;a=a/10|0;b=b/10|0}return c};
+const borrows=(a,b)=>{let c=0,k=0;while(b||k){const t=a%10-b%10-k;k=t<0?1:0;c+=k;a=a/10|0;b=b/10|0;if(!a&&!b)break}return c};
+const add=(a,b)=>nz(b)+.7*carries(a,b);
+const places=n=>[1000,100,10,1].map(p=>Math.floor(n/p)%10*p).filter(Boolean);
+const until=(f,ok)=>{let x;for(let i=0;i<800;i++){x=f();if(ok(x))return x}return x};
+
+/* ───── الاستراتيجيات: كل واحدة تعيد خطوات حقيقية وتكلفة ذهنية تقديرية ───── */
+const ST={
+ split:{t:'من اليسار إلى اليمين',when:'الطريقة العامة: اجمع المئات أولاً، ثم العشرات، ثم الآحاد. تبدأ بالجزء الأكبر فتعرف حجم الناتج فوراً.',ex:()=>[R(21,54),R(21,43),R(21,42)]},
+ chain:{t:'التراكم',when:'ابدأ بأكبر رقم، وأضف إليه الباقي قطعة قطعة. تحمل في ذاكرتك رقماً واحداً فقط.',ex:()=>[R(110,480),R(21,54)]},
+ pair:{t:'الأزواج الصديقة',when:'ابحث عن رقمين آحادهما يكمل العشرة (3 و7، 4 و6...). اجمعهما أولاً لتحصل على رقم مدوّر.',ex:()=>{const a=R(2,8);return shuf([R(2,6)*10+a,R(2,6)*10+10-a,R(21,69)])}},
+ round:{t:'التقريب والتعويض',when:'إذا كان الرقم قريباً من عشرة أو مئة كاملة (مثل 49 أو 198)، قرّبه ثم اطرح ما زدته.',ex:()=>[R(2,7)*10+R(8,9),R(2,7)*10+R(8,9)]},
+ bridge:{t:'تكملة العشرة',when:'خذ من الرقم الثاني ما يكمل الأول إلى أقرب عشرة، ثم أضف ما تبقّى.',ex:()=>[R(2,8)*10+R(5,8),R(4,9)]},
+ dbl:{t:'المضاعفات',when:'الرقمان متقاربان؟ ضاعف الأصغر وأضف الفرق. المضاعفات تُحفظ بسهولة.',ex:()=>{const a=R(3,8);return[a,a+1]}},
+ near:{t:'القفز إلى العشرة ثم الهدف',when:''},nine:{t:'قاعدة التسعة والعشرة',when:''}
+};
+const solve=q=>{
+ if(q.m==='comp')return solveComp(q.n[0],q.T);
+ const n=q.n,T=sum(n),out=[],put=(k,s,c)=>out.push({k,s,c});
+ const desc=[...n].sort((a,b)=>b-a);
+ { // chain
+  let t=desc[0],c=0;const s=[];
+  desc.slice(1).forEach(y=>places(y).forEach(p=>{c+=1+.7*Math.min(1,carries(t,p));s.push({e:`${t} + ${p}`,r:t+=p})}));
+  put('chain',s,c)}
+ if(n.filter(x=>x>9).length>1){ // split
+  let t=0,c=0;const s=[];
+  for(const p of [100,10,1]){const g=n.map(x=>Math.floor(x/p)%10*p).filter(Boolean);if(!g.length)continue;
+   const v=sum(g);if(g.length>1){c+=(g.length-1)*(1+(v>=10*p?.3:0));s.push({e:g.join(' + '),r:v})}
+   if(t){c+=.5+.5*carries(t,v);s.push({e:`${t} + ${v}`,r:t+v})}t+=v}
+  put('split',s,c)}
+ { // round
+  const up=n.map(x=>{const h=x%100?100-x%100:0,o=x%10?10-x%10:0;return x>=80&&h&&h<=15?h:x>=17&&o&&o<=3?o:0}),D=sum(up),k=up.filter(Boolean).length;
+  if(k){const r=n.map((x,i)=>x+up[i]).sort((a,b)=>b-a),s=[];let c=.6+.4*k,t=r[0];
+   r.slice(1).forEach(y=>{c+=add(t,y);s.push({e:`${t} + ${y}`,r:t+=y})});
+   const u=up.filter(Boolean);c+=nz(D)+.7*borrows(t,D);
+   s[0]={...s[0],h:n.map((x,i)=>up[i]?`${x} ← ${x+up[i]}`:0).filter(Boolean)};
+   s.push({e:`${t} − ${u.length>1?`(${u.join(' + ')})`:u[0]}`,r:t-D});put('round',s,c)}}
+ if(n.length>2){ // pair
+  let best;
+  n.forEach((a,i)=>n.forEach((b,j)=>{if(j<=i||!(a%10)||(a+b)%10)return;
+   const rest=n.filter((_,k)=>k!==i&&k!==j).sort((x,y)=>y-x);let t=a+b,c=Math.max(1,add(a,b)-1.2);const s=[{e:`${a} + ${b}`,r:t}];
+   rest.forEach(y=>{c+=add(t,y);s.push({e:`${t} + ${y}`,r:t+=y})});if(!best||c<best.c)best={s,c}}));
+  if(best)put('pair',best.s,best.c)}
+ if(n.length===2){
+  const [a,b]=desc,k=10-a%10;
+  if(a%10&&b>k&&a%10+b%10>9)put('bridge',[{e:`${a} + ${k}`,r:a+k},{e:`${a+k} + ${b-k}`,r:T}],.6+add(a+k,b-k));
+  if(a<10&&b>2&&a-b<3)put('dbl',a===b?[{e:`${a} + ${a}`,r:T}]:[{e:`${b} + ${b}`,r:2*b},{e:`${2*b} + ${a-b}`,r:T}],a===b?.7:1.5)}
+ return out.sort((x,y)=>x.c-y.c).slice(0,4)};
+const solveComp=(a,T)=>{const x=T-a,k=(10-a%10)%10,o=[],s=[];
+ if(k)s.push({e:`${a} + ${k}`,r:a+k});if(a+k<T)s.push({e:`${a+k} + ${T-a-k}`,r:T});
+ if(s.length>1)s.push({e:`${k} + ${x-k}`,r:x});else s.push({e:`${T} − ${a}`,r:x});
+ o.push({k:'near',s,c:2});
+ if(T===100&&a%10&&a>9)o.unshift({k:'nine',s:[{e:`9 − ${a/10|0}`,r:9-(a/10|0),h:['العشرات تكمل إلى 9']},{e:`10 − ${a%10}`,r:10-a%10,h:['الآحاد تكمل إلى 10']},{e:`${(9-(a/10|0))*10} + ${10-a%10}`,r:x}].filter(z=>z.r||1),c:1.5});
+ return o};
+const answer=q=>q.m==='comp'?q.T-q.n[0]:sum(q.n);
+const show=q=>q.m==='comp'?`${q.n[0]} + ? = ${q.T}`:q.n.join(' + ');
+
+/* ───── المستويات. d من 0 إلى 4 هي الصعوبة داخل المستوى ───── */
+const s=(...n)=>({n}), S3=(lo,hi)=>()=>s(R(lo,hi),R(lo,hi),R(lo,hi)), oc=(a,b)=>a%10+b%10>9;
+const STG=[['إتقان الأساسيات','تكملة العشرة، التجزئة، والحمل.'],['الجمع الثلاثي البسيط','ثلاثة أرقام صغيرة وترتيبها الذكي.'],['الجمع الثلاثي المتوسط','أرقام أكبر واكتشاف أسهل تجميع.'],['الجمع الثلاثي الكبير','ثلاث خانات دون فقدان التركيز.'],['السرعة والاحتراف','هنا فقط يبدأ ضغط الوقت.'],['التحديات المتقدمة','أربعة أرقام أو أكثر، والجمع المتتالي.']];
+const L=[
+{id:'a1',g:0,t:'المسافة إلى العشرة',k:'near',sp:2,tip:'كم ينقص الرقم ليصل إلى العشرة التالية؟ هذه المهارة أساس كل ما يأتي بعدها.',f:d=>{const T=d<1?10:10*R(1,d<3?5:10);return{n:[T-R(1,9)],m:'comp',T}}},
+{id:'a2',g:0,t:'خانة + خانة',k:'bridge',sp:2,tip:'إذا تجاوز المجموع عشرة، أكمل الأكبر إلى 10 ثم أضف الباقي.',f:d=>until(()=>s(R(2,9),R(2,9)),q=>d<1?sum(q.n)<=10:sum(q.n)>10)},
+{id:'a3',g:0,t:'خانتان + خانة',k:'bridge',sp:3,tip:'لا تكتب الحمل في ذهنك: اقفز إلى العشرة التالية ثم أكمل.',f:d=>until(()=>s(R(11,30+d*17),R(2,9)),q=>d<1?!oc(...q.n):oc(...q.n))},
+{id:'a4',g:0,t:'خانتان + خانتان بلا حمل',k:'split',sp:4,tip:'ابدأ من اليسار: العشرات أولاً ثم الآحاد، كما تقرأ الرقم.',f:d=>until(()=>s(R(11,30+d*12),R(11,30+d*12)),q=>!oc(...q.n))},
+{id:'a5',g:0,t:'خانتان + خانتان مع الحمل',k:'round',sp:4,tip:'العشرات أولاً ثم الآحاد. وإن كان أحد الرقمين قريباً من عشرة كاملة فقرّبه وعوّض.',f:d=>until(()=>s(R(14,40+d*15),R(14,40+d*15)),q=>oc(...q.n)&&(d>1||sum(q.n)<100))},
+{id:'a6',g:0,t:'تكملة المئة',k:'nine',sp:3,tip:'العشرات تكمل إلى 9 والآحاد إلى 10. مثال: 73 ينقصها 27.',f:d=>({n:[d<1?R(1,9)*10:until(()=>R(d<3?51:11,98),x=>x%10)],m:'comp',T:100})},
+{id:'b1',g:1,t:'ثلاثة أرقام من خانة',k:'pair',sp:3,tip:'لا تجمع بالترتيب المكتوب. ابحث أولاً عن رقمين مجموعهما 10.',f:d=>until(S3(d<2?1:3,d<1?6:9),q=>d>1||q.n.some((a,i)=>q.n.some((b,j)=>j>i&&a+b===10)))},
+{id:'b2',g:1,t:'خانتان + خانة + خانة',k:'pair',sp:4,tip:'ابحث عن رقمين يكمل آحادهما العشرة، وأضف الثالث إلى رقم مدوّر.',f:d=>({n:shuf([R(11,30+d*17),R(2,9),R(2,9)])})},
+{id:'b3',g:1,t:'رقمان من خانتين + خانة',k:'pair',sp:5,tip:'اجمع الأسهل أولاً. أحياناً يكون الرقم الصغير هو ما يكمل العشرة.',f:d=>({n:shuf([R(11,30+d*12),R(11,30+d*12),R(2,9)])})},
+{id:'c1',g:2,t:'ثلاثة أرقام حتى 50',k:'split',sp:6,tip:'العشرات كلها أولاً، ثم الآحاد كلها. رقمان فقط في الذاكرة.',f:d=>S3(11,25+d*6)()},
+{id:'c2',g:2,t:'ثلاثة أرقام حتى 99',k:'pair',sp:7,tip:'قبل الحساب، انظر نصف ثانية: أزواج صديقة؟ أرقام قريبة من العشرة؟ وإلا فمن اليسار.',f:d=>S3(15,55+d*11)()},
+{id:'c3',g:2,t:'خانتان مع ثلاث خانات',k:'chain',sp:8,tip:'مثل 47 + 86 + 135. ثبّت الرقم الكبير وأضف إليه الباقي قطعة قطعة.',f:d=>({n:shuf([R(15,45+d*13),R(15,45+d*13),R(101,199+d*200)])})},
+{id:'d1',g:3,t:'ثلاث خانات + ثلاث خانات',k:'split',sp:6,tip:'مئات، عشرات، آحاد. كرّر المجموع الجزئي في ذهنك بعد كل خطوة.',f:d=>s(R(101,300+d*170),R(101,300+d*170))},
+{id:'d2',g:3,t:'ثلاثة أرقام مدوّرة',k:'split',sp:6,tip:'أرقام تنتهي بصفر: تدريب على حفظ المئات والعشرات معاً.',f:d=>({n:S3(11,30+d*17)().n.map(x=>x*10)})},
+{id:'d3',g:3,t:'ثلاثة أرقام مجموعها تحت الألف',k:'split',sp:10,tip:'اقرأ المجموع الجزئي ككلمة: «ستمئة وخمسون» أثبت في الذاكرة من ثلاثة أرقام منفصلة.',f:d=>until(S3(101,200+d*90),q=>sum(q.n)<1000)},
+{id:'d4',g:3,t:'أي ثلاثة أرقام من ثلاث خانات',k:'round',sp:10,tip:'إذا كان رقم قريباً من مئة كاملة (مثل 298) فقرّبه وعوّض.',f:d=>S3(101,400+d*149)()},
+{id:'e1',g:4,t:'سرعة: ثلاثة أرقام من خانتين',k:'pair',sp:5,tl:1,tip:'الوقت يضيق تدريجياً مع نجاحك. إن تعثّرت سيتّسع من جديد.',f:()=>S3(11,99)()},
+{id:'e2',g:4,t:'سرعة: خانتان وثلاث خانات',k:'chain',sp:5,tl:1,tip:'اختر الطريقة من أول نظرة ولا تغيّرها في منتصف الحساب.',f:()=>({n:shuf([R(11,99),R(11,99),R(101,999)])})},
+{id:'e3',g:4,t:'سرعة: ثلاث خانات، 8 ثوانٍ',k:'split',sp:8,tl:1,tip:'اكتب المئات فور ثباتها ثم أكمل. الحساب من اليسار يسمح بذلك.',f:()=>S3(101,999)()},
+{id:'e4',g:4,t:'المعيار النهائي: 5 ثوانٍ',k:'split',sp:5,tl:1,tip:'ثلاثة أرقام عشوائية من ثلاث خانات بمتوسط 5 ثوانٍ ودقة 95%.',f:()=>S3(101,999)()},
+{id:'f1',g:5,t:'أربعة أرقام من خانتين',k:'pair',sp:8,tl:1,tip:'قسّمها إلى زوجين، ثم اجمع الناتجين.',f:d=>({n:[1,1,1,1].map(()=>R(11,59+d*10))})},
+{id:'f2',g:5,t:'خمسة أرقام من خانتين',k:'pair',sp:10,tl:1,tip:'التقط كل زوج يكمل العشرة أولاً.',f:d=>({n:[1,1,1,1,1].map(()=>R(11,59+d*10))})},
+{id:'f3',g:5,t:'أربعة أرقام من ثلاث خانات',k:'split',sp:10,tl:1,tip:'المئات كلها، ثم العشرات، ثم الآحاد.',f:d=>({n:[1,1,1,1].map(()=>R(101,599+d*100))})},
+{id:'f4',g:5,t:'الجمع المتتالي',k:'chain',sp:3,tip:'تظهر الأرقام واحداً تلو الآخر ثم تختفي. حدّث المجموع مع كل رقم.',f:d=>({n:[1,1,1,1,1].slice(0,3+(d>>1)).map(()=>R(11,99)),fl:2600-d*350})}
+];
+const IX=Object.fromEntries(L.map((l,i)=>[l.id,i])), WIN=20;
+const need=l=>l.g<3?.9:.95, fast=l=>l.g>3;
+
+/* ───── الحالة والحفظ ───── */
+const KEY='mma1', fresh=(ep=0)=>({v:1,ep,cur:0,lv:{},err:[],days:{},tests:[],total:0,since:0});
+const num=x=>Number.isFinite(+x)?+x:0;
+const clean=o=>{const z=fresh();if(!o||typeof o!=='object')return z;
+ z.ep=num(o.ep);z.total=num(o.total);z.since=num(o.since);z.cur=Math.min(L.length-1,Math.max(0,num(o.cur)|0));
+ L.forEach(({id})=>{const a=o.lv?.[id];if(a)z.lv[id]={w:(a.w||[]).slice(-WIN).map(x=>[x[0]?1:0,num(x[1])]),d:Math.min(4,Math.max(0,num(a.d)|0)),k:num(a.k),n:num(a.n),done:!!a.done,seen:!!a.seen}});
+ z.err=(o.err||[]).filter(e=>e&&e.id in IX&&e.q?.n).slice(-60).map(e=>({id:e.id,q:cq(e.q),due:num(e.due),c:num(e.c)}));
+ Object.entries(o.days||{}).filter(([k])=>/^\d{4}-\d\d-\d\d$/.test(k)).sort().slice(-120).forEach(([k,v])=>z.days[k]=[num(v[0]),num(v[1])]);
+ z.tests=(o.tests||[]).slice(-60).map(t=>({t:num(t.t),k:t.k==='final'?'final':'cycle',ok:num(t.ok),n:num(t.n),ms:num(t.ms)}));return z};
+const cq=q=>({n:q.n.map(num),...(q.m==='comp'?{m:'comp',T:num(q.T)}:{}),...(q.fl?{fl:num(q.fl)}:{})});
+let S=fresh();try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}
+let ref=null,synced=false,busy=false,dirty=false,tm,cloud='local';
+const newer=(a,b)=>a.ep>b.ep||a.ep===b.ep&&a.total>b.total;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}dirty=true;clearTimeout(tm);tm=setTimeout(push,1500)};
+const push=async()=>{if(!ref||!synced||busy||!dirty)return;busy=true;dirty=false;
+ try{await ref.set({j:JSON.stringify(S),total:S.total});cloud='ok'}catch{dirty=true;cloud='fail';clearTimeout(tm);tm=setTimeout(push,15000)}busy=false;if(dirty&&cloud==='ok')push()};
+const pull=async()=>{if(!ref)return;try{const sn=await ref.get();if(sn.metadata?.fromCache)return void setTimeout(pull,8000);
+ if(sn.exists){const r=clean(JSON.parse(sn.data().j));if(newer(r,S)){S=r;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(!G.test){G.q=null;go(G.view)}}else if(newer(S,r))dirty=true}else if(S.total)dirty=true;
+ synced=true;cloud='ok';push();if(G.view==='stats')page()}catch{cloud='fail'}};
+const connect=async()=>{try{const [db,u]=await Promise.all([self.claude?.use('db'),self.claude?.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;ref=db.doc(`data/users/${id}/progress`);await pull()}catch{}};
+const lv=l=>S.lv[l.id]??={w:[],d:0,k:0,n:0,done:false,seen:false};
+const open=()=>{const i=L.findIndex(l=>!S.lv[l.id]?.done);return i<0?L.length-1:i};
+const stat=w=>{const g=w.filter(x=>x[0]);return{n:w.length,acc:w.length?g.length/w.length:0,ms:g.length?sum(g.map(x=>x[1]))/g.length:0}};
+const mastered=l=>{const a=lv(l),z=stat(a.w);return a.w.length>=WIN&&a.d===4&&z.acc>=need(l)&&(!fast(l)||z.ms<=l.sp*1000)&&!S.err.some(e=>e.id===l.id)};
+
+/* ───── المعداد ───── */
+const NS=[1000,100,10,1],LB=['ألوف','مئات','عشرات','آحاد'],X=i=>95+i*110;
+$('#aba').innerHTML=`<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a562"/><stop offset="1" stop-color="#b9743a"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a6b"/><stop offset=".5" stop-color="#ff6a47"/><stop offset="1" stop-color="#c93f20"/></linearGradient></defs>
+<rect x="10" y="12" width="500" height="250" rx="20" fill="#0003"/><rect x="10" y="4" width="500" height="250" rx="20" fill="url(#w)"/><rect x="30" y="22" width="460" height="214" rx="8" fill="#063f4c"/>
+${NS.map((_,i)=>`<rect x="${X(i)-3}" y="22" width="6" height="214" fill="#d9b98c"/>`).join('')}
+<rect x="30" y="80" width="460" height="10" fill="url(#w)"/>${NS.map((_,i)=>`<circle cx="${X(i)}" cy="85" r="3" fill="#fff"/>`).join('')}
+${NS.map((_,i)=>[0,1,2,3,4].map(j=>`<g class="bead" data-b="${i}${j}"><path d="M${X(i)-15} 0h30l25 12.5l-25 12.5h-30l-25 -12.5z" fill="url(#b)" stroke="#8f2a12" stroke-width="1.5" stroke-linejoin="round"/><path d="M${X(i)-13} 4.5h26" stroke="#ffd0c2" stroke-width="2.5" stroke-linecap="round"/></g>`).join('')).join('')}
+${LB.map((t,i)=>`<text x="${X(i)}" y="283" text-anchor="middle" fill="#c9ecf2" font-size="17" font-family="Readex Pro,Tahoma">${t}</text>`).join('')}`;
+const bead=v=>{v=Math.max(0,Math.min(9999,v||0));NS.forEach((p,i)=>{const g=Math.floor(v/p)%10,o=g%5;
+ for(let j=0;j<5;j++)$(`[data-b="${i}${j}"]`).style.transform=`translateY(${j?(j<=o?92+(j-1)*26:236-(5-j)*26):(g>4?54:24)}px)`});$('#aba').setAttribute('aria-label','المعداد يعرض '+v)};
+
+/* ───── اللعب ───── */
+let G={view:'train',q:null,ty:'',ph:'ask',test:null}, play=[], hid=0;
+const say=t=>t;
+const lesson=l=>l.k;
+const pick=()=>{const u=open(),e=S.err.find(e=>e.due<=S.total&&IX[e.id]<=u);
+ if(e)return{...cq(e.q),id:e.id,rev:1};const l=L[S.cur],a=lv(l);let q,i=0;do q=l.f(a.d);while(show(q)===G.last&&i++<20);return{...q,id:l.id}};
+const ask=q=>{clearPlay();G.q=q;G.last=show(q);G.ty='';G.ph='ask';G.t0=Date.now();G.lim=0;
+ const l=L[IX[q.id]];if(l.tl&&!G.test&&!q.rev)G.lim=l.sp*1000*(3-.4*lv(l).d);
+ if(q.fl){G.ph='flash';G.fi=0;const st=()=>{if(G.q!==q)return;if(G.fi>=q.n.length){G.ph='ask';G.t0=Date.now();train();return}train();play.push(setTimeout(()=>{G.fi+=.5;train();play.push(setTimeout(()=>{G.fi+=.5;st()},180))},q.fl))};st();return}
+ train()};
+const clearPlay=()=>{play.forEach(clearTimeout);play=[]};
+const next=()=>{const l=L[S.cur];if(!G.test&&!lv(l).seen){clearPlay();G.ph='lesson';G.q=null;return train()}ask(pick())};
+const diag=(g,r)=>{const d=g-r,a=Math.abs(d);
+ if(a===10||a===100||a===110)return d<0?`الفرق ${N(a)} بالضبط: غالباً نسيت الحمل إلى الخانة التالية.`:`الفرق ${N(a)} بالضبط: غالباً أضفت حملاً زائداً.`;
+ if(a<=3)return'أخطأت في الآحاد فقط. طريقتك سليمة، راجع آخر خطوة.';
+ if([...String(g)].sort().join()===[...String(r)].sort().join())return'الأرقام صحيحة لكن ترتيبها معكوس. قل الناتج في ذهنك قبل كتابته.';
+ if(a%10===0)return'الآحاد صحيحة، والخطأ في العشرات أو المئات. ثبّت المجموع الجزئي بعد كل خطوة.';
+ return'اتبع الخطوات بهدوء وراقب المعداد بعد كل واحدة.'};
+const submit=late=>{if(G.ph!=='ask'||(!late&&!G.ty))return;const q=G.q,r=answer(q),v=late?null:+G.ty,ok=v===r,ms=Date.now()-G.t0,l=L[IX[q.id]];
+ const D=S.days[day()]??=[0,0];D[0]++;D[1]+=ok;S.total++;
+ if(G.test){const T=G.test;T.res.push([ok?1:0,ms]);if(!ok)miss(q);T.i++;save();return T.i<T.qs.length?ask(T.qs[T.i]):endTest()}
+ S.since++;const a=lv(l);a.n++;
+ if(q.rev){const e=S.err.find(e=>e.id===q.id&&show(e.q)===show(q));if(e){if(ok){e.c++;e.due=S.total+8;if(e.c>1)S.err.splice(S.err.indexOf(e),1)}else{e.c=0;e.due=S.total+3}}}
+ else{a.w.push([ok?1:0,ms]);a.w=a.w.slice(-WIN);
+  if(ok){if(++a.k>=3&&a.d<4){a.d++;a.k=0}}else{a.k=0;a.d=Math.max(0,a.d-1);miss(q)}}
+ G.up=false;if(!a.done&&mastered(l)){a.done=true;G.up=true}
+ save();G.fb={ok,late:!!late,v,ms};G.ph='fb';G.si=0;G.sl=solve(q);train();walk()};
+const miss=q=>{if(!S.err.some(e=>show(e.q)===show(q)))S.err.push({id:q.id,q:cq(q),due:S.total+3,c:0})};
+const walk=()=>{clearPlay();const st=G.sl[G.si].s;st.forEach((x,i)=>play.push(setTimeout(()=>mark(i),350+i*900)))};
+const mark=i=>{const x=G.sl[G.si].s[i];bead(x.r);document.querySelectorAll('#panel .steps button').forEach((b,j)=>b.classList.toggle('on',j===i))};
+const stepsHTML=s=>`<ol class="steps">${s.map((x,i)=>`<li>${x.h?`<p class="dim">${x.h.map(h=>/[ء-ي]/.test(h)?h:N(h.replace('←','→'))).join('، ')}</p>`:''}<button data-a="step" data-i="${i}"><span>${x.e}</span><b>= ${x.r}</b></button></li>`).join('')}</ol>`;
+
+const train=()=>{const q=G.q,T=G.test,l=L[q?IX[q.id]:S.cur],a=lv(l);
+ $('#meta').innerHTML=T&&G.ph!=='res'?`<b>${T.t}: ${N(`${T.i+1} / ${T.qs.length}`)}</b><button data-a="quit">إنهاء الاختبار</button>`
+  :`<span><b>${l.t}</b>${q?.rev?' · مراجعة خطأ سابق':''}</span>${G.ph==='lesson'||G.ph==='res'?'':'<button data-a="lesson">شرح المستوى</button>'}`;
+ const Q=$('#q');Q.className=q&&q.n.length>3&&!q.fl?'long':'';
+ Q.textContent=!q?'':G.ph==='flash'?(G.fi%1?'':q.n[G.fi]):G.ph==='ask'&&q.fl?'؟':show(q);
+ $('#time').style.visibility=G.lim&&G.ph==='ask'?'visible':'hidden';
+ const z=stat(a.w);
+ $('#prog').innerHTML=T||!a.seen?'':`<div class="dots" role="img" aria-label="آخر عشرين إجابة">${Array.from({length:WIN},(_,i)=>`<i class="${a.w[i]?(a.w[i][0]?'y':'x'):''}"></i>`).join('')}</div>${a.done?'أتقنت هذا المستوى. ':''}الدقة ${N(Math.round(z.acc*100)+'%')} والمطلوب ${N(need(l)*100+'%')} في آخر ${WIN} إجابة · السرعة ${z.ms?N(sec(z.ms))+' ث':'لم تُقس بعد'} والمستهدف ${N(l.sp)} ث${fast(l)?'':' (لا تؤثر على الانتقال)'} · الصعوبة ${N(a.d+1+'/5')}`;
+ const P=$('#panel');
+ if(G.ph==='ask'||G.ph==='flash'){bead(+G.ty);
+  P.innerHTML=`<div id="ans">${G.ty}</div><div class="keys">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-k="${k}">${k}</button>`).join('')}<button class="del" data-k="del">مسح</button><button data-k="0">0</button><button class="go" data-k="ok">تحقق</button></div>`}
+ else if(G.ph==='lesson'){const eq=l.k==='near'?{n:[47],m:'comp',T:50}:l.k==='nine'?{n:[73],m:'comp',T:100}:exFor(l);G.sl=[solve(eq).find(x=>x.k===l.k)||solve(eq)[0]];G.si=0;
+  $('#q').textContent=show(eq);$('#q').className=eq.n.length>3?'long':'';
+  P.innerHTML=`<div class="card"><h3>${ST[G.sl[0].k].t}</h3><p>${l.tip}</p>${stepsHTML(G.sl[0].s)}<p class="dim">${l.tl?`الوقت يبدأ بـ ${N((l.sp*3).toFixed(0))} ثانية ويضيق تدريجياً.`:'لا يوجد ضغط وقت هنا. ركّز على الطريقة.'}</p><div class="row"><button class="main" data-a="start">ابدأ التدريب</button>${a.done?'':'<button class="ghost" data-a="skip">أتقنه: اختبرني لأتجاوزه</button>'}</div></div>`;walk()}
+ else if(G.ph==='fb'){const f=G.fb,b=G.sl[G.si],nx=L[IX[l.id]+1];
+  P.innerHTML=`<div class="card"><div class="verd ${f.ok?'':'bad'}"><h3>${f.ok?'صحيح':f.late?'انتهى الوقت':'ليس بعد'} · ${N(answer(q))}</h3><button class="main" data-a="next">${G.up&&nx?'المستوى التالي':'التالي'}</button></div>
+  ${G.up?`<p><b>أتقنت «${l.t}».</b> ${nx?`فُتح مستوى «${nx.t}».`:'أكملت كل مستويات الأكاديمية.'}</p>`:''}
+  <p class="dim">${f.ok?`أجبت خلال ${N(sec(f.ms))} ثانية.`:f.late?'لا بأس، سيتّسع الوقت قليلاً في السؤال القادم. سيعود هذا السؤال للمراجعة.':`إجابتك ${N(f.v)}. ${q.m==='comp'?`تحقق بالجمع: ${N(`${q.n[0]} + ${f.v} = ${q.n[0]+f.v}`)} وليس ${N(q.T)}.`:diag(f.v,answer(q))} سيعود هذا السؤال للمراجعة.`}</p>
+  <div class="tabs">${G.sl.map((x,i)=>`<button data-a="tab" data-i="${i}" aria-pressed="${i===G.si}">${ST[x.k].t}${!i&&G.sl.length>1?' (الأسهل هنا)':''}</button>`).join('')}</div>${stepsHTML(b.s)}
+  ${S.since>=60?'<div class="row"><button class="ghost" data-a="cycle">حان الاختبار الدوري: 20 سؤالاً</button></div>':''}</div>`}
+ else if(G.ph==='res'){const r=G.res;$('#q').textContent='';bead(r.ok);
+  P.innerHTML=`<div class="card"><h3>${r.head}</h3><div class="two"><div><p class="dim">الدقة</p><p class="big">${N(Math.round(r.ok/r.n*100)+'%')}</p></div><div><p class="dim">متوسط زمن الإجابة الصحيحة</p><p class="big">${r.ms?N(sec(r.ms))+' ث':'لا يوجد'}</p></div></div>
+  <p>${r.msg}</p>${r.parts?`<ul class="steps">${r.parts.map(p=>`<li>${p[0]}: ${N(p[1]+'/5')}${p[2]?` · ${N(sec(p[2]))} ث`:''}</li>`).join('')}</ul>`:''}${r.ok<r.n?'<p class="dim">الأسئلة التي أخطأت فيها ستظهر لك في التدريب للمراجعة.</p>':''}<button class="main" data-a="next">متابعة التدريب</button></div>`}
+};
+const exFor=l=>until(()=>l.f(2),q=>solve(q)[0].k===l.k);
+
+/* ───── الاختبارات ───── */
+const TY=[['خانتان + خانتان','a5'],['ثلاثة أرقام من خانتين','c2'],['خانتان مع ثلاث خانات','c3'],['ثلاثة أرقام من ثلاث خانات','d4']];
+const startTest=(k)=>{const mk=(id,n)=>Array.from({length:n},()=>({...L[IX[id]].f(4),id}));const l=L[S.cur];
+ G.test={k,i:0,res:[],lv:l.id,t:k==='final'?'اختبار المعيار النهائي':k==='skip'?'اختبار تجاوز المستوى':'الاختبار الدوري',qs:k==='final'?mk('d4',20):k==='skip'?mk(l.id,10):TY.flatMap(t=>mk(t[1],5))};go('train',1);ask(G.test.qs[0])};
+const endTest=()=>{const T=G.test,z=stat(T.res),ok=T.res.filter(x=>x[0]).length,n=T.res.length;let msg,parts;
+ if(T.k==='skip'){const l=L[IX[T.lv]],p=ok>=9&&(!fast(l)||z.ms<=l.sp*1000);if(p){const a=lv(l);a.done=a.seen=true;S.err=S.err.filter(e=>e.id!==l.id);if(S.cur<L.length-1)S.cur++}
+  msg=p?`تجاوزت «${l.t}» عن جدارة.`:`المطلوب 9 من 10${fast(l)?` بمتوسط ${N(l.sp)} ثوانٍ`:''}. التدريب على هذا المستوى سيفيدك.`}
+ else{const pv=S.tests.filter(t=>t.k===T.k).pop();S.tests.push({t:Date.now(),k:T.k,ok,n,ms:Math.round(z.ms)});
+  if(T.k==='final')msg=ok/n>=.95&&z.ms<=5000?'حققت المعيار النهائي: دقة 95% فأكثر بمتوسط 5 ثوانٍ أو أقل.':'المعيار: دقة 95% بمتوسط 5 ثوانٍ أو أقل. الدقة أولاً ثم السرعة.';
+  else{S.since=0;parts=TY.map((t,i)=>{const y=stat(T.res.slice(i*5,i*5+5));return[t[0],Math.round(y.acc*5),y.ms]});
+   msg=pv&&pv.ms&&z.ms?`مقارنة بالاختبار السابق: الدقة كانت ${N(Math.round(pv.ok/pv.n*100)+'%')} والزمن ${N(sec(pv.ms))} ث.`:'هذا قياسك الأول، وستُقارن به الاختبارات القادمة.'}}
+ G.res={head:'نتيجة '+T.t,ok,n,ms:z.ms,msg,parts};G.test=null;G.q=null;G.ph='res';save();train()};
+
+/* ───── الصفحات ───── */
+let PK=null,EX={},sure=0;
+const newPick=()=>{let q,o;for(let i=0;i<3000;i++){q=Math.random()<.4?{n:[R(15,99),R(15,99)]}:{n:[R(15,99),R(15,99),R(15,Math.random()<.4?399:99)]};o=solve(q);if(o.length>2&&o[1].c-o[0].c>.7&&o[0].k!==PK?.o[0].k)break}PK={q,o,sh:shuf([...o]),a:null}};
+const newEx=k=>{EX[k]=until(()=>({n:ST[k].ex()}),q=>solve(q)[0].k===k)};
+const st2=s=>`<ol class="steps">${s.map(x=>`<li>${x.h?`<p class="dim">${x.h.map(h=>N(h.replace('←','→'))).join('، ')}</p>`:''}<button disabled><span>${x.e}</span><b>= ${x.r}</b></button></li>`).join('')}</ol>`;
+const V={
+path(){const u=open();return`<div><h2>المسار</h2><p class="lead">يُفتح المستوى التالي بعد ${WIN} إجابة بالدقة المطلوبة عند أعلى صعوبة، وتصحيح كل أخطائك فيه. السرعة لا تُشترط قبل المرحلة الخامسة.</p></div>`+
+ STG.map((g,i)=>`<section class="stage"><div><h3>${g[0]}</h3><p class="dim">${g[1]}</p></div><ul>${L.map((l,j)=>[l,j]).filter(x=>x[0].g===i).map(([l,j])=>{const a=S.lv[l.id],z=stat(a?.w||[]);
+ return`<li><button class="lvl ${j===S.cur?'cur':''}" data-a="lvl" data-i="${j}" ${j>u?'disabled':''}><b>${l.t}</b><span>${a?.done?'متقَن':j>u?'مغلق':j===S.cur?'الحالي':'مفتوح'}</span><small>${z.n?`الدقة ${N(Math.round(z.acc*100)+'%')}${z.ms?` · السرعة ${N(sec(z.ms))} ث`:''} · `:''}الهدف ${N(need(l)*100+'%')}${fast(l)?` خلال ${N(l.sp)} ث`:''}</small></button></li>`}).join('')}</ul></section>`).join('')},
+school(){if(!PK)newPick();const p=PK,cho=p.a!=null&&p.sh[p.a],good=cho&&cho.c-p.o[0].c<.4;
+ return`<div><h2>أي طريقة أسرع؟</h2><p class="lead">لا تحسب. انظر إلى الأرقام واختر الطريقة الأقل جهداً.</p></div>
+ <div class="goal"><p class="big" style="text-align:center">${N(show(p.q))}</p><div class="row" style="justify-content:center;margin-top:16px">${p.sh.map((x,i)=>`<button class="${p.a!=null&&x===p.o[0]?'main':'ghost'}" data-a="pk" data-i="${i}" ${p.a!=null?'disabled':''}>${ST[x.k].t}</button>`).join('')}</div>
+ ${cho?`<div class="card" style="margin-top:16px"><div class="verd ${good?'':'bad'}"><h3>${good?'اختيار موفق':`الأسهل هنا: ${ST[p.o[0].k].t}`}</h3><button class="main" data-a="pk2">التالي</button></div><div class="two"><div><p class="dim">${ST[p.o[0].k].t}</p>${st2(p.o[0].s)}</div>${good?'':`<div><p class="dim">اختيارك: ${ST[cho.k].t}</p>${st2(cho.s)}</div>`}</div></div>`:''}</div>
+ <h2>الطرق الست</h2><div class="two">${['split','pair','round','chain','bridge','dbl'].map(k=>{EX[k]||newEx(k);return`<section><h3>${ST[k].t}</h3><p>${ST[k].when}</p><p class="big" style="font-size:28px">${N(show(EX[k]))}</p>${st2(solve(EX[k]).find(x=>x.k===k).s)}<button class="ghost" data-a="ex" data-i="${k}">مثال آخر</button></section>`}).join('')}</div>`},
+stats(){const best=S.tests.filter(t=>t.k==='final').pop(),w=stat(S.lv.e4?.w?.length?S.lv.e4.w:S.lv.d4?.w||[]),A=best?best.ok/best.n:w.acc,M=best?best.ms:w.ms,dn=L.filter(l=>S.lv[l.id]?.done).length;
+ const ds=Array.from({length:21},(_,i)=>{const d=new Date();d.setDate(d.getDate()-20+i);return S.days[day(d)]||[0,0]}),mx=Math.max(1,...ds.map(d=>d[0]));
+ return`<div><h2>التقدم</h2><p class="lead">أتقنت ${N(dn)} من ${N(L.length)} مستوى، وأجبت عن ${N(S.total)} سؤال.</p></div>
+ <section class="goal"><h3>المعيار النهائي: ثلاثة أرقام من ثلاث خانات</h3><div class="two"><div><p>الدقة، والهدف ${N('95%')}</p><p class="big">${A?N(Math.round(A*100)+'%'):'لم تُقس'}</p><div class="bar"><i style="width:${A*100}%"></i></div></div><div><p>متوسط الزمن، والهدف ${N('5')} ثوانٍ أو أقل</p><p class="big">${M?N(sec(M))+' ث':'لم يُقس'}</p><div class="bar"><i style="width:${M?Math.min(100,5e5/M):0}%"></i></div></div></div></section>
+ <div class="row"><button class="main" data-a="cycle">ابدأ الاختبار الدوري</button><button class="ghost" data-a="final">اختبار المعيار النهائي</button></div>
+ <div class="two"><section><h3>الدقة في الاختبارات الدورية (%)</h3><svg class="ch" data-c="acc"></svg></section><section><h3>الزمن في الاختبارات الدورية (ثانية)</h3><svg class="ch" data-c="ms"></svg></section>
+ <section><h3>الأسئلة اليومية في آخر 21 يوماً</h3><div class="days">${ds.map(d=>`<i style="height:${d[0]/mx*100}%" title="${d[0]}"></i>`).join('')}</div><p class="dim">اليوم في أقصى اليمين: ${N(ds[20][0])} سؤال، منها ${N(ds[20][1])} صحيحة.</p></section>
+ <section><h3>أخطاء قيد المراجعة</h3>${S.err.length?`<ul class="errs">${S.err.slice(0,24).map(e=>`<li>${N(show(e.q))}</li>`).join('')}</ul><p class="dim">يخرج السؤال من القائمة بعد إجابتين صحيحتين متباعدتين.</p>`:'<p class="dim">لا توجد أخطاء معلّقة.</p>'}</section></div>
+ <p class="dim">${cloud==='ok'?'تقدمك محفوظ في حسابك ويظهر على كل أجهزتك.':'تقدمك محفوظ على هذا الجهاز.'}</p><button class="ghost" data-a="reset">${sure?'اضغط مرة أخرى لحذف كل التقدم':'البدء من الصفر'}</button>`}};
+const chart=()=>document.querySelectorAll('svg.ch').forEach(e=>{const W=e.clientWidth||300,H=170,c=e.dataset.c,p=S.tests.filter(t=>t.k==='cycle').slice(-12).map(t=>c==='acc'?Math.round(t.ok/t.n*100):t.ms/1000);
+ if(!p.length){e.innerHTML=`<text x="${W/2}" y="85" text-anchor="middle">يظهر الرسم بعد أول اختبار دوري</text>`;return}
+ const m=c==='acc'?100:Math.max(...p,1)*1.15,x=i=>24+(p.length>1?i/(p.length-1):.5)*(W-60),y=v=>H-14-v/m*(H-50);
+ e.innerHTML=`<path d="M0 ${H-14}H${W}" stroke="var(--line)" stroke-width="2"/><polyline points="${p.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="var(--ok)" stroke-width="3"/>${p.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="var(--coral)"/>${!i||i===p.length-1?`<text x="${x(i)}" y="${y(v)-12}" text-anchor="middle">${c==='acc'?v:v.toFixed(1)}</text>`:''}`).join('')}`});
+const page=()=>{$('#page').innerHTML=V[G.view]();if(G.view==='stats')chart()};
+const go=(v,quiet)=>{clearPlay();if(v!=='train'&&G.q&&!G.test&&G.ph!=='fb')G.q=null;G.view=v;sure=0;document.querySelectorAll('#nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ $('#train').hidden=v!=='train';$('#page').hidden=v==='train';scrollTo(0,0);
+ if(v!=='train')return page();if(quiet)return;if(G.q||G.ph==='res')train();else next()};
+
+/* ───── الأحداث ───── */
+const key=k=>{if(G.ph!=='ask')return;if(k==='ok')return submit();G.ty=k==='del'?G.ty.slice(0,-1):(G.ty==='0'?'':G.ty).length<5?(G.ty==='0'?'':G.ty)+k:G.ty;$('#ans').textContent=G.ty;bead(+G.ty)};
+const act={step(i){clearPlay();mark(+i)},tab(i){G.si=+i;train();walk()},
+ next(){if(G.up){G.up=false;const i=IX[G.q.id];if(i<L.length-1){S.cur=i+1;save()}}G.ph='';next()},
+ start(){lv(L[S.cur]).seen=true;save();next()},lesson(){if(G.q)S.cur=IX[G.q.id]<=open()&&!G.q.rev?IX[G.q.id]:S.cur;clearPlay();G.q=null;G.lim=0;G.ph='lesson';train()},
+ skip(){startTest('skip')},cycle(){startTest('cycle')},final(){startTest('final')},quit(){G.test=null;G.q=null;next()},
+ lvl(i){S.cur=+i;save();G.q=null;G.test=null;G.ph='';go('train')},pk(i){PK.a=+i;page()},pk2(){newPick();page()},ex(k){newEx(k);page()},
+ reset(){if(!sure){sure=1;return page()}S=fresh(S.ep+1);save();G.q=null;G.test=null;G.ph='';sure=0;page()}};
+addEventListener('pointerdown',e=>{const b=e.target.closest?.('[data-k]');if(b){e.preventDefault();}});
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(e.detail)b.blur();
+ if(b.dataset.v){if(b.dataset.v!==G.view)go(b.dataset.v)}else if(b.dataset.k)key(b.dataset.k);else if(b.dataset.a)act[b.dataset.a](b.dataset.i)});
+addEventListener('keydown',e=>{if(G.view!=='train'||e.ctrlKey||e.metaKey||e.altKey)return;const d='٠١٢٣٤٥٦٧٨٩'.indexOf(e.key);
+ if(/^\d$/.test(e.key)||d>-1&&e.key.length===1)key(d>-1?String(d):e.key);else if(e.key==='Backspace')key('del');
+ else if(e.key==='Enter'&&!e.repeat&&document.activeElement?.tagName!=='BUTTON'){e.preventDefault();G.ph==='ask'?submit():G.ph==='fb'||G.ph==='res'?act.next():G.ph==='lesson'&&act.start()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();push()}else{if(hid&&G.t0)G.t0+=Date.now()-hid;hid=0;pull()}});
+setInterval(()=>{if(G.view!=='train'||G.ph!=='ask'||!G.lim||document.hidden)return;const p=1-(Date.now()-G.t0)/G.lim;$('#time i').style.width=Math.max(0,p*100)+'%';if(p<=0)submit(true)},80);
+const ro=new ResizeObserver(()=>G.view==='stats'&&chart());ro.observe(document.body);
+const start=d=>{if(d?.G){G={...G,...d.G};if(G.ph==='flash'){G.ph='';G.q=null}}bead(0);if(G.ph==='fb'&&!G.sl)G.q=null;go(G.view);connect()};
+self.claude?.hot?.snapshot?.(()=>({G}));
+self.claude?.hot?.ready?self.claude.hot.ready(start):start(self.claude?.hot?.data);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
+if(self.__T)self.__T({solve,answer,L,show,lv,get S(){return S},get G(){return G},open});
+}
+</script>
+</body>
+</html>
